@@ -1,4 +1,5 @@
 import {useState, useEffect} from 'react';
+import {validateProduct, isDuplicate} from './utils/validation'
 
 const Input = ({name, type, value, placeholder, onChange, error}) => {
   return (
@@ -82,10 +83,8 @@ export default function App() {
   })
   const [products, setProducts] = useState(() => {
     const saved = localStorage.getItem("products");
-    if (saved) {
-      return JSON.parse(saved);
-    }
-  })
+    return saved ? JSON.parse(saved) : [];
+  });
   
   useEffect (() => {
     localStorage.setItem("products", JSON.stringify(products));
@@ -102,35 +101,14 @@ export default function App() {
   };
   
   const validate = () => {
-  const newErrors = {};
-  if (form.name.trim() === "") {
-    newErrors.name = "Nama tidak boleh kosong"
-  }
+  const newErrors = validateProduct(form);
   
-  if (form.category.trim() === "") {
-    newErrors.category = "Pilih kategori"
-  }
+  if (!newErrors.name && isDuplicate(
+    products, form.name, editId)) {
+      newErrors.name = "Nama produk sudah ada"
+    }
   
-  if (form.supplier.trim() === "") {
-    newErrors.supplier = "Isi nama supplier terlebih dulu"
-  }
-  
-  if (form.price.trim() === "") {
-    newErrors.price = "Harga tidak boleh kosong"
-  } else if (Number.isNaN(Number(form.price))) {
-    newErrors.price = "Harga harus berupa angka"
-  } else if (Number(form.price) <= 0) {
-    newErrors.price = "Harga harus lebih dari 0"
-  }
-  
-  if (form.stock.trim() === "") {
-    newErrors.stock = "Stok tidak boleh kosong"
-  } else if (Number.isNaN(Number(form.stock))) {
-    newErrors.stock = "Stok harus berupa angka"
-  } else if (Number(form.stock) <= 0) {
-    newErrors.stock = "Stok harus lebih dari 0"
-  }
-  setErrors(newErrors)
+  setErrors(newErrors);
   return Object.keys(newErrors).length === 0
 }
   
