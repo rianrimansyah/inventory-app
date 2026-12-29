@@ -209,7 +209,7 @@ export default function App() {
     <div className="flex flex-col min-h-screen items-center">
       <div className="">
         <div className="">
-          <h1 className="bg-blue-700 my-5 rounded-t-xl text-2xl text-white font-bold text-center py-5 ">
+          <h1 className="bg-blue-500 my-5 rounded-t-xl text-2xl text-white font-bold text-center py-5 ">
             {editId ? "Edit Produk" : "Masukan Produk"}
           </h1>
 
@@ -217,7 +217,7 @@ export default function App() {
             <div className="pb-5">
               <Inputs form={form} onChange={handleChange} errors={errors} />
               <button
-                className={`rounded-r-lg px-2 mt-5 shadow-xl text-white $editId ? "bg-blue-700" : bg-blue-700`}
+                className={`rounded-r-lg px-2 mt-5 shadow-xl text-white $editId ? "bg-blue-700" : bg-blue-500`}
                 onClick={editId ? update : add}
               >
                 {editId ? "Simpan" : "Tambah"}
@@ -225,7 +225,7 @@ export default function App() {
               {editId && <button onClick={cancel}>Batal</button>}
             </div>
             <div className="flex flex-col justify-center gap-10">
-              <p className="bg-blue-700 py-1 pl-3 text-white rounded-l-xl">
+              <p className="bg-blue-500 py-1 pl-3 text-white rounded-l-xl">
                 Total produk: {products.length}
               </p>
               <input
