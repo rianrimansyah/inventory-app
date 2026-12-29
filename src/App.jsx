@@ -232,7 +232,7 @@ export default function App() {
               errors={errors} />
               <button
                 type="submit"
-                className={`rounded px-2 mt-5 shadow-xl text-white $editId ? "bg-blue-500" : bg-blue-500`}
+                className={`rounded px-2 mt-5 shadow-xl text-white ${editId ? "bg-green-500" : "bg-blue-500"}`}
               >
                 {editId ? "Simpan" : "Tambah"}
               </button>
