@@ -199,25 +199,25 @@ export default function App() {
         <table>
           <thead>
             <tr>
-              <th className="border border-2 border-black bg-blue-500 text-white px-3">Nama</th>
-              <th className="border border-2 border-black bg-blue-500 text-white px-3">Kategori</th>
-              <th className="border border-2 border-black bg-blue-500 text-white px-3">Supplier</th>
-              <th className="border border-2 border-black bg-blue-500 text-white px-3">Harga</th>
-              <th className="border border-2 border-black bg-blue-500 text-white px-3">Stock</th>
-              <th className="border border-2 border-black bg-blue-500 text-white px-3">Total harga</th>
-              <th className="border border-2 border-black bg-blue-500 text-white px-15">Edit</th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">Nama</th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">Kategori</th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">Supplier</th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">Harga</th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">Stock</th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">Total harga</th>
+              <th className="border-2 border-black bg-blue-500 text-white px-15">Edit</th>
             </tr>
           </thead>
           <tbody>
             {searchProducts.map((item) => (
             <tr key={item.id}>
-              <td className="border border-2 border-black px-2 py-1">{item.name}</td>
-              <td className="border border-2 border-black px-2 py-1">{item.category}</td>
-              <td className="border border-2 border-black px-2 py-1">{item.supplier}</td>
-              <td className="border border-2 border-black px-2 py-1">{item.price.toLocaleString("id-ID")}</td>
-              <td className="border border-2 border-black px-2 py-1">{item.stock}</td>
-              <td className="border border-2 border-black px-2 py-1">Rp {(item.price * item.stock).toLocaleString("id-ID")}</td>
-              <td className="border border-2 border-black px-2 py-1">
+              <td className="border-2 border-black px-2 py-1">{item.name}</td>
+              <td className="border-2 border-black px-2 py-1">{item.category}</td>
+              <td className="border-2 border-black px-2 py-1">{item.supplier}</td>
+              <td className="border-2 border-black px-2 py-1">{item.price.toLocaleString("id-ID")}</td>
+              <td className="border-2 border-black px-2 py-1">{item.stock}</td>
+              <td className="border-2 border-black px-2 py-1">Rp {(item.price * item.stock).toLocaleString("id-ID")}</td>
+              <td className="border-2 border-black px-2 py-1">
                 <div className="flex justify-center gap-2">
                   <button className="bg-green-700 text-white rounded px-4"
                   onClick={() => edit(item.id)}
