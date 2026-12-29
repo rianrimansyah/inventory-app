@@ -1,77 +1,96 @@
-import {useState, useEffect} from 'react';
-import {validateProduct, isDuplicate} from './utils/validation'
+import { useState, useEffect } from "react";
+import { validateProduct, isDuplicate } from "./utils/validation";
 
-const Input = ({name, type, value, placeholder, onChange, error}) => {
+const Input = ({
+  children,
+  name,
+  type,
+  value,
+  placeholder,
+  onChange,
+  error,
+}) => {
   return (
-    <div>
+    <div className="flex flex-col">
+      <label className="text-sm font-semibold">{children}</label>
       <input
-      name= {name}
-      type= {type}
-      value= {value}
-      placeholder= {placeholder}
-      onChange= {onChange}
-      className={`border ${error ? "border-red-700" : "border-gray-500"}`}
+        name={name}
+        type={type}
+        value={value}
+        placeholder={placeholder}
+        onChange={onChange}
+        className={`border-2 rounded-r-xl shadow-xl pl-2 ${error ? "border-red-700" : "border-blue-500"}`}
       />
       {error && <p className="text-red-500 text-sm">{error}</p>}
     </div>
-    )
-}
+  );
+};
 
-const Inputs = ({form, onChange, errors}) => {
+const Inputs = ({ form, onChange, errors }) => {
   return (
-    <div>
-        <Input 
-      name= "name"
-      type = "text"
-      value = {form.name}
-      placeholder = "Masukan nama produk"
-      onChange={onChange}
-      error={errors.name}
-      />
-      <div>
-        <select
-      name= "category"
-      value = {form.category}
-      onChange={onChange}
-      className={`border ${errors.category ? "border-red-700" : "border-gray-500"}`}
+    <div className="flex flex-col gap-2">
+      <Input
+        name="name"
+        type="text"
+        value={form.name}
+        placeholder="Masukan nama produk"
+        onChange={onChange}
+        error={errors.name}
       >
-        <option value="">Pilih kategori</option>
-        <option value="Makanan">Makanan</option>
-        <option value="Minuman">Minuman</option>
-        <option value="Obat">Obat</option>
-        <option value="Rokok">Rokok</option>
-        <option value="Chemical">Chemical</option>
-      </select>
-      {errors.category && <p className="text-red-500 text-sm">{errors.category}</p>}
+        Nama
+      </Input>
+      <div className="pt-3">
+        <select
+          name="category"
+          value={form.category}
+          onChange={onChange}
+          className={`border w-full shadow-xl ${errors.category ? "border-red-700" : "border-gray-500"}`}
+        >
+          <option value="">Pilih kategori</option>
+          <option value="Makanan">Makanan</option>
+          <option value="Minuman">Minuman</option>
+          <option value="Obat">Obat</option>
+          <option value="Rokok">Rokok</option>
+          <option value="Chemical">Chemical</option>
+        </select>
+        {errors.category && (
+          <p className="text-red-500 text-sm">{errors.category}</p>
+        )}
       </div>
-      
-      <Input 
-      name= "supplier"
-      type = "text"
-      value = {form.supplier}
-      placeholder = "Masukan nama supplier"
-      onChange={onChange}
-      error={errors.supplier}
-      />
-      <Input 
-      name= "price"
-      type = "number"
-      value = {form.price}
-      placeholder = "Masukan harga produk"
-      onChange={onChange}
-      error={errors.price}
-      />
-      <Input 
-      name= "stock"
-      type = "number"
-      value = {form.stock}
-      placeholder = "Masukan Stok produk"
-      onChange={onChange}
-      error={errors.stock}
-      />
+
+      <Input
+        name="supplier"
+        type="text"
+        value={form.supplier}
+        placeholder="Masukan nama supplier"
+        onChange={onChange}
+        error={errors.supplier}
+      >
+        Supplier
+      </Input>
+      <Input
+        name="price"
+        type="number"
+        value={form.price}
+        placeholder="Masukan harga produk"
+        onChange={onChange}
+        error={errors.price}
+      >
+        Harga
+      </Input>
+      <Input
+        name="stock"
+        type="number"
+        value={form.stock}
+        placeholder="Masukan Stok produk"
+        onChange={onChange}
+        error={errors.stock}
+      >
+        Stok
+      </Input>
     </div>
-    )
-}
+  );
+};
 
 export default function App() {
   const [form, setForm] = useState({
@@ -80,38 +99,37 @@ export default function App() {
     supplier: "",
     price: "",
     stock: "",
-  })
+  });
   const [products, setProducts] = useState(() => {
     const saved = localStorage.getItem("products");
     return saved ? JSON.parse(saved) : [];
   });
-  
-  useEffect (() => {
+
+  useEffect(() => {
     localStorage.setItem("products", JSON.stringify(products));
   }, [products]);
-  
+
   const [editId, setEditId] = useState(null);
   const [errors, setErrors] = useState({});
   const [search, setSearch] = useState("");
-  
+
   const handleChange = (e) => {
-    const {name, value} = e.target;
-    setForm((prev) => ({...prev, [name]: value}))
-    setErrors((prev) => ({...prev, [name] : ""}))
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
-  
+
   const validate = () => {
-  const newErrors = validateProduct(form);
-  
-  if (!newErrors.name && isDuplicate(
-    products, form.name, editId)) {
-      newErrors.name = "Nama produk sudah ada"
+    const newErrors = validateProduct(form);
+
+    if (!newErrors.name && isDuplicate(products, form.name, editId)) {
+      newErrors.name = "Nama produk sudah ada";
     }
-  
-  setErrors(newErrors);
-  return Object.keys(newErrors).length === 0
-}
-  
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const clearInput = () => {
     setForm({
       name: "",
@@ -119,127 +137,183 @@ export default function App() {
       supplier: "",
       price: "",
       stock: "",
-    })
-  }
-  
+    });
+  };
+
   const cancel = () => {
     clearInput();
     setEditId(null);
     setErrors({});
-  }
-  
+  };
+
   const add = () => {
     const isValid = validate();
     if (!isValid) return;
-    
-    setProducts((prev) => [...prev,
-    {...form,
-    id: Date.now(),
-    price: Number(form.price), 
-    stock: Number(form.stock)  
-    }])
-    
-    clearInput()
-  }
-  
+
+    setProducts((prev) => [
+      ...prev,
+      {
+        ...form,
+        id: Date.now(),
+        price: Number(form.price),
+        stock: Number(form.stock),
+      },
+    ]);
+
+    clearInput();
+  };
+
   const remove = (id) => {
-    setProducts((prev) => prev.filter((item) => item.id !== id))
-  }
-  
+    setProducts((prev) => prev.filter((item) => item.id !== id));
+  };
+
   const edit = (id) => {
-    const editProduct = products.find((item) => item.id === id)
+    const editProduct = products.find((item) => item.id === id);
     setForm({
       name: editProduct.name,
       category: editProduct.category,
       supplier: editProduct.supplier,
       price: String(editProduct.price),
-      stock : String(editProduct.stock)
+      stock: String(editProduct.stock),
     });
-    setEditId(id)
-    setErrors({})
-  }
-  
+    setEditId(id);
+    setErrors({});
+  };
+
   const update = () => {
     const isValid = validate();
     if (!isValid) return;
-    
-    setProducts((prev) => prev.map((item) => {
-      if (item.id === editId) {
-        return {...form,
-          id: editId,
-          price: Number(form.price),
-          stock: Number(form.stock)}
-      }
-      return item
-    }))
+
+    setProducts((prev) =>
+      prev.map((item) => {
+        if (item.id === editId) {
+          return {
+            ...form,
+            id: editId,
+            price: Number(form.price),
+            stock: Number(form.stock),
+          };
+        }
+        return item;
+      }),
+    );
     clearInput();
-    setEditId(null)
-  }
-  
-  const searchProducts = products.filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase()))
-  
+    setEditId(null);
+  };
+
+  const searchProducts = products.filter((item) =>
+    item.name.toLowerCase().includes(search.trim().toLowerCase()),
+  );
+
   return (
     <div className="flex flex-col min-h-screen items-center">
-      <div>
-        <h1>Input produk</h1>
-        <div>
-          <Inputs form={form} onChange={handleChange} errors={errors}/>
-          <div>
-            <button onClick={editId ? update : add}>{editId ? "Simpan" : "Tambah"}</button>
-            {editId && <button onClick={cancel}>Batal</button>}
+      <div className="">
+        <div className="">
+          <h1 className="bg-blue-700 my-5 rounded-t-xl text-2xl text-white font-bold text-center py-5 ">
+            {editId ? "Edit Produk" : "Masukan Produk"}
+          </h1>
+
+          <div className="grid grid-cols-2 gap-10">
+            <div className="pb-5">
+              <Inputs form={form} onChange={handleChange} errors={errors} />
+              <button
+                className={`rounded-r-lg px-2 mt-5 shadow-xl text-white $editId ? "bg-blue-700" : bg-blue-700`}
+                onClick={editId ? update : add}
+              >
+                {editId ? "Simpan" : "Tambah"}
+              </button>
+              {editId && <button onClick={cancel}>Batal</button>}
+            </div>
+            <div className="flex flex-col justify-center gap-10">
+              <p className="bg-blue-700 py-1 pl-3 text-white rounded-l-xl">
+                Total produk: {products.length}
+              </p>
+              <input
+                type="text"
+                value={search}
+                placeholder="Cari Produk..."
+                onChange={(e) => setSearch(e.target.value)}
+                className="border-2 border-blue-300 rounded-l-xl p-1 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+              />
+            </div>
           </div>
-          <input
-          type="text"
-          value={search}
-          placeholder="Cari Produk..."
-          onChange={(e) => setSearch(e.target.value)}
-          />
-          <p>Total produk: {products.length}</p>
         </div>
         <table>
           <thead>
             <tr>
-              <th className="border-2 border-black bg-blue-500 text-white px-3">Nama</th>
-              <th className="border-2 border-black bg-blue-500 text-white px-3">Kategori</th>
-              <th className="border-2 border-black bg-blue-500 text-white px-3">Supplier</th>
-              <th className="border-2 border-black bg-blue-500 text-white px-3">Harga</th>
-              <th className="border-2 border-black bg-blue-500 text-white px-3">Stock</th>
-              <th className="border-2 border-black bg-blue-500 text-white px-3">Total harga</th>
-              <th className="border-2 border-black bg-blue-500 text-white px-15">Edit</th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">
+                Nama
+              </th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">
+                Kategori
+              </th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">
+                Supplier
+              </th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">
+                Harga
+              </th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">
+                Stock
+              </th>
+              <th className="border-2 border-black bg-blue-500 text-white px-3">
+                Total
+              </th>
+              <th className="border-2 border-black bg-blue-500 text-white px-15">
+                Edit
+              </th>
             </tr>
           </thead>
           <tbody>
             {searchProducts.map((item) => (
-            <tr key={item.id}>
-              <td className="border-2 border-black px-2 py-1">{item.name}</td>
-              <td className="border-2 border-black px-2 py-1">{item.category}</td>
-              <td className="border-2 border-black px-2 py-1">{item.supplier}</td>
-              <td className="border-2 border-black px-2 py-1">{item.price.toLocaleString("id-ID")}</td>
-              <td className="border-2 border-black px-2 py-1">{item.stock}</td>
-              <td className="border-2 border-black px-2 py-1">Rp {(item.price * item.stock).toLocaleString("id-ID")}</td>
-              <td className="border-2 border-black px-2 py-1">
-                <div className="flex justify-center gap-2">
-                  <button className="bg-green-700 text-white rounded px-4"
-                  onClick={() => edit(item.id)}
-                  >Edit</button>
-                <button className="bg-red-700 text-white rounded px-2"
-                onClick={() => remove(item.id)}
-                >Hapus</button>
-                </div>
-                
-              </td>
-            </tr>
+              <tr key={item.id}>
+                <td className="border-2 border-black px-2 py-1">{item.name}</td>
+                <td className="border-2 border-black px-2 py-1">
+                  {item.category}
+                </td>
+                <td className="border-2 border-black px-2 py-1">
+                  {item.supplier}
+                </td>
+                <td className="border-2 border-black px-2 py-1">
+                  {item.price.toLocaleString("id-ID")}
+                </td>
+                <td className="border-2 border-black px-2 py-1">
+                  {item.stock}
+                </td>
+                <td className="border-2 border-black px-2 py-1">
+                  Rp {(item.price * item.stock).toLocaleString("id-ID")}
+                </td>
+                <td className="border-2 border-black px-2 py-1">
+                  <div className="flex justify-center gap-2">
+                    <button
+                      className="bg-green-700 text-white rounded px-4"
+                      onClick={() => edit(item.id)}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      className="bg-red-700 text-white rounded px-2"
+                      onClick={() => remove(item.id)}
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </td>
+              </tr>
             ))}
             {searchProducts.length === 0 && (
-  <tr>
-    <td colSpan={7} className="border border-black px-2 py-1 text-center">
-      Produk tidak ditemukan
-    </td>
-  </tr>
-)}
+              <tr>
+                <td
+                  colSpan={7}
+                  className="border border-black px-2 py-1 text-center"
+                >
+                  Produk tidak ditemukan
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
     </div>
-    )
+  );
 }
