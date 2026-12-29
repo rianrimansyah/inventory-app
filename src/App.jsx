@@ -217,12 +217,14 @@ export default function App() {
             <div className="pb-5">
               <Inputs form={form} onChange={handleChange} errors={errors} />
               <button
-                className={`rounded-r-lg px-2 mt-5 shadow-xl text-white $editId ? "bg-blue-700" : bg-blue-500`}
+                className={`rounded px-2 mt-5 shadow-xl text-white $editId ? "bg-blue-500" : bg-blue-500`}
                 onClick={editId ? update : add}
               >
                 {editId ? "Simpan" : "Tambah"}
               </button>
-              {editId && <button onClick={cancel}>Batal</button>}
+              {editId && <button 
+              className="bg-gray-500 px-5 ml-5 text-white rounded"
+              onClick={cancel}>Batal</button>}
             </div>
             <div className="flex flex-col justify-center gap-10">
               <p className="bg-blue-500 py-1 pl-3 text-white rounded-l-xl">
