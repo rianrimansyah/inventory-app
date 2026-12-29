@@ -118,6 +118,15 @@ export default function App() {
     setForm((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
+  
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (editId) {
+      update()
+    } else {
+      add()
+    }
+  };
 
   const validate = () => {
     const newErrors = validateProduct(form);
@@ -214,18 +223,24 @@ export default function App() {
           </h1>
 
           <div className="grid grid-cols-2 gap-10">
-            <div className="pb-5">
-              <Inputs form={form} onChange={handleChange} errors={errors} />
+            <form 
+            onSubmit={handleSubmit}
+            className="pb-5">
+              <Inputs 
+              form={form} 
+              onChange={handleChange}
+              errors={errors} />
               <button
+                type="submit"
                 className={`rounded px-2 mt-5 shadow-xl text-white $editId ? "bg-blue-500" : bg-blue-500`}
-                onClick={editId ? update : add}
               >
                 {editId ? "Simpan" : "Tambah"}
               </button>
-              {editId && <button 
+              {editId && <button
+              type="button"
               className="bg-gray-500 px-5 ml-5 text-white rounded"
               onClick={cancel}>Batal</button>}
-            </div>
+            </form>
             <div className="flex flex-col justify-center gap-10">
               <p className="bg-blue-500 py-1 pl-3 text-white rounded-l-xl">
                 Total produk: {products.length}
