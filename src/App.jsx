@@ -24,7 +24,7 @@ const Input = ({
         onChange={onChange}
         aria-invalid={!!error}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={`border-2 rounded-lg shadow-xl pl-2 ${error ? "border-red-700" : "border-blue-500"}`}
+        className={`border-2 rounded-lg shadow-sm pl-2 w-full px-3 py-2 ${error ? "border-red-700" : "border-blue-500"}`}
       />
       {error && <p id={`${name}-error`} className="text-red-500 text-sm">{error}</p>}
     </div>
@@ -51,7 +51,7 @@ const Inputs = ({ form, onChange, errors }) => {
           id="category"
           value={form.category}
           onChange={onChange}
-          className={`border w-full shadow-xl ${errors.category ? "border-red-700" : "border-gray-500"}`}
+          className={`border-2 px-5 py-2 w-full rounded-lg shadow-sm ${errors.category ? "border-red-700" : "border-gray-500"}`}
         >
           <option value="">Pilih kategori</option>
           <option value="Makanan">Makanan</option>
@@ -222,7 +222,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen ng-gray-50 px-4 py-6">
+    <div className="min-h-screen bg-gray-50 px-4 py-6">
       <div className="mx-auto w-full max-w-5xl">
         <div className="">
           <h1 className="bg-blue-500 my-5 rounded-t-xl text-2xl text-white font-bold text-center py-5 ">
