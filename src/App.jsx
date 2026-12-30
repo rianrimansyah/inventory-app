@@ -12,16 +12,21 @@ const Input = ({
 }) => {
   return (
     <div className="flex flex-col">
-      <label className="text-sm font-semibold">{children}</label>
+      <label 
+      htmlFor={name}
+      className="text-sm font-semibold">{children}</label>
       <input
+        id={name}
         name={name}
         type={type}
         value={value}
         placeholder={placeholder}
         onChange={onChange}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${name}-error` : undefined}
         className={`border-2 rounded-r-xl shadow-xl pl-2 ${error ? "border-red-700" : "border-blue-500"}`}
       />
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+      {error && <p id={`${name}-error`} className="text-red-500 text-sm">{error}</p>}
     </div>
   );
 };
@@ -40,8 +45,10 @@ const Inputs = ({ form, onChange, errors }) => {
         Nama
       </Input>
       <div className="pt-3">
+        <label htmlFor="category" className="text-sm font-semibold">Kategori</label>
         <select
           name="category"
+          id="category"
           value={form.category}
           onChange={onChange}
           className={`border w-full shadow-xl ${errors.category ? "border-red-700" : "border-gray-500"}`}
