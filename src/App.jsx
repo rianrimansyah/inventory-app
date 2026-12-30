@@ -24,7 +24,7 @@ const Input = ({
         onChange={onChange}
         aria-invalid={!!error}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={`border-2 rounded-r-xl shadow-xl pl-2 ${error ? "border-red-700" : "border-blue-500"}`}
+        className={`border-2 rounded-lg shadow-xl pl-2 ${error ? "border-red-700" : "border-blue-500"}`}
       />
       {error && <p id={`${name}-error`} className="text-red-500 text-sm">{error}</p>}
     </div>
@@ -222,14 +222,14 @@ export default function App() {
   );
 
   return (
-    <div className="flex flex-col min-h-screen items-center">
-      <div className="">
+    <div className="min-h-screen ng-gray-50 px-4 py-6">
+      <div className="mx-auto w-full max-w-5xl">
         <div className="">
           <h1 className="bg-blue-500 my-5 rounded-t-xl text-2xl text-white font-bold text-center py-5 ">
             {editId ? "Edit Produk" : "Masukan Produk"}
           </h1>
 
-          <div className="grid grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <form 
             onSubmit={handleSubmit}
             className="pb-5">
@@ -248,8 +248,8 @@ export default function App() {
               className="bg-gray-500 px-5 ml-5 text-white rounded"
               onClick={cancel}>Batal</button>}
             </form>
-            <div className="flex flex-col justify-center gap-10">
-              <p className="bg-blue-500 py-1 pl-3 text-white rounded-l-xl">
+            <div className="flex flex-col justify-center gap-5 mb-5">
+              <p className="bg-blue-500 py-1 pl-3 text-white rounded-xl">
                 Total produk: {products.length}
               </p>
               <input
@@ -257,12 +257,13 @@ export default function App() {
                 value={search}
                 placeholder="Cari Produk..."
                 onChange={(e) => setSearch(e.target.value)}
-                className="border-2 border-blue-300 rounded-l-xl p-1 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                className="border-2 border-blue-300 rounded-xl p-1 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
               />
             </div>
           </div>
         </div>
-        <table>
+        <div className="mt-6 overflow-x-auto bg-white shadow">
+        <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>
             <tr>
               <th className="border-2 border-black bg-blue-500 text-white px-3">
@@ -283,7 +284,7 @@ export default function App() {
               <th className="border-2 border-black bg-blue-500 text-white px-3">
                 Total
               </th>
-              <th className="border-2 border-black bg-blue-500 text-white px-15">
+              <th className="border-2 border-black bg-blue-500 text-white px-3">
                 Edit
               </th>
             </tr>
@@ -337,6 +338,7 @@ export default function App() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
