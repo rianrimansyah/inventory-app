@@ -289,7 +289,7 @@ export default function App() {
           </div>
         </div>
         <div className="mt-6 overflow-x-auto bg-white shadow">
-        <table className="w-full min-w-[720px] border-collapse text-sm">
+        <table className="w-full min-w-180 border-collapse text-sm">
           <thead>
             <tr>
               <th className="border-2 border-black bg-blue-500 text-white px-3">
@@ -365,9 +365,8 @@ export default function App() {
           </tbody>
         </table>
         </div>
-      </div>
-      <div className="mt-10">
-        <h2 className="text-xl text center mb-3">Product dari Api</h2>
+        <div className="mt-10">
+        <h2 className="text-xl text-center mb-10 bg-blue-700 py-2 font-bold text-white">Product dari Api</h2>
         {loading && <p>Sedang memuat Data</p>}
         {apiError && <p>Error : {apiError}</p>}
         
@@ -375,22 +374,24 @@ export default function App() {
           <article className="grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-7 md:rounded-2xl">
             {apiProducts.map((item) => (
             <div 
-            className="bg-blue-200 shadow-lg rounded-lg py-5"
+            className="bg-blue-200 shadow-lg rounded-lg py-5 flex flex-col"
             key={item.id}>
-              <h1 className="text-center">{item.title}</h1>
+              <h1 className="text-center px-2">{item.title}</h1>
               <img 
-              className="w-30"
+              className="w-30 h-30 object-contain mx-auto"
               src={item.thumbnail}/>
               <p className="pl-2 mb-3">{item.price}</p>
-              <div className="flex gap-2 px-2">
-                <button className="bg-blue-700 text-white font-semibold px-8 rounded">Beli</button>
-                <button className="px-2 rounded bg-white">🛒</button>
+              <div className="flex gap-2 px-2 mt-auto">
+                <button className="bg-blue-700 text-white font-semibold px-8 rounded hover:cursor-pointer hover:bg-white hover:text-blue-700">Beli</button>
+                <button className="px-2 rounded bg-white hover:cursor-pointer hover:bg-amber-500">🛒</button>
               </div>
               </div>
             ))}
           </article>
         )}
       </div>
+      </div>
+      
     </div>
     );
   };
