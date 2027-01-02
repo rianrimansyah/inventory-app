@@ -119,6 +119,32 @@ export default function App() {
   const [editId, setEditId] = useState(null);
   const [errors, setErrors] = useState({});
   const [search, setSearch] = useState("");
+  const [apiProducts, setApiProducts] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [apiError, setApiError] = useState(null);
+  
+  const API_URL = "https://dummyjson.com/products?limit=8";
+  
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        setLoading(true);
+        setApiError(null);
+        const res = await fetch(API_URL);
+        if (!res.ok) {
+          throw new Error("Gagal mengambil data")
+        }
+        const data = await res.json();
+        setApiProducts(data.products);
+        
+      } catch (err) {
+        setApiError(err.message)
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProducts();
+  }, [])
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -340,6 +366,31 @@ export default function App() {
         </table>
         </div>
       </div>
+      <div className="mt-10">
+        <h2 className="text-xl text center mb-3">Product dari Api</h2>
+        {loading && <p>Sedang memuat Data</p>}
+        {apiError && <p>Error : {apiError}</p>}
+        
+        {!loading && !apiError && (
+          <article className="grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-7 md:rounded-2xl">
+            {apiProducts.map((item) => (
+            <div 
+            className="bg-blue-200 shadow-lg rounded-lg py-5"
+            key={item.id}>
+              <h1 className="text-center">{item.title}</h1>
+              <img 
+              className="w-30"
+              src={item.thumbnail}/>
+              <p className="pl-2 mb-3">{item.price}</p>
+              <div className="flex gap-2 px-2">
+                <button className="bg-blue-700 text-white font-semibold px-8 rounded">Beli</button>
+                <button className="px-2 rounded bg-white">🛒</button>
+              </div>
+              </div>
+            ))}
+          </article>
+        )}
+      </div>
     </div>
-  );
-}
+    );
+  };
